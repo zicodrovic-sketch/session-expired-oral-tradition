@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
 """One-line entry for the make.fun 'session has expired' bounty.
 
-The joke is built from named parts so the escalation is explicit:
-the flat system notice first, then the real damage it is politely
-not mentioning. The whole thing must stay a single line of at most
-199 characters, which validate() below enforces.
+Re-entry conceit: the form did not just eat the text, it processed
+it. A resignation typed at full courage comes back from the timeout
+already filed — bureaucratically reclassified as something its
+author will, in fact, continue to put up with. The line must stay
+a single line of at most 199 characters, which validate() enforces.
 """
 
-# The notice exactly as every doomed form phrases it.
-NOTICE = "Your session has expired. Please log in again."
+# The system's whole contribution: two words, no apology attached.
+NOTICE = "Log back in."
 
-# What the notice declines to say out loud: the work is gone, and
-# what survives of it is whatever you can still recite from memory.
-DAMAGE = "Your 2,000-word essay has been downgraded to the oral tradition."
+# The document that did not survive the session: long enough to
+# prove it was serious, specific enough to hurt when it vanished.
+LOST_DOCUMENT = "Your 64-line resignation"
+
+# Where the system filed it — not sent, not saved, just categorised
+# under the author's demonstrated tolerance.
+FILING = "has been filed under things you'll put up with."
 
 
 def build_entry() -> str:
-    """Assemble the entry line from its two beats."""
-    return f"{NOTICE} {DAMAGE}"
+    """Assemble notice, lost document, and filing in that order.
+
+    The pause after the notice is the login screen; everything
+    after it is the clerk stamping the resignation into the
+    wrong drawer while you watch.
+    """
+    return f"{NOTICE} {LOST_DOCUMENT} {FILING}"
 
 
 def validate(line: str) -> str:
@@ -35,7 +45,7 @@ def main() -> None:
     """Write the validated line to /output/entry.txt.
 
     Falls back to stdout when /output is not writable (local runs),
-    so the same program is checkable outside the harness.
+    so the filing can be inspected outside the harness too.
     """
     line = validate(build_entry())
     try:
